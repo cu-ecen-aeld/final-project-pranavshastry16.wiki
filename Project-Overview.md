@@ -14,6 +14,10 @@ The implementation of this project can be looked at in two ways. The first way i
 
 ![Approaches](https://github.com/user-attachments/assets/c77c963b-9e81-454c-b0b9-56a0768119a3)
 
+To kickstart the project, I will be using approach 2 so that I have the basic functionality working. Once I have successfully implemented the captive portal functionality, I will explore switching to the onboard wifi adapter i.e. approach 1 but this can be considered as an extended extra credit work or future scope.
+
+![Implementation Block Diagram](https://github.com/user-attachments/assets/e78a0e72-d63f-4868-80b8-9a7eeb744b18)
+
 
 # Target Build System
 TBD: Mention whether you plan to use buildroot or Yocto.
