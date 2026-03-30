@@ -20,7 +20,9 @@ To kickstart the project, I will be using approach 2 so that I have the basic fu
 
 
 # Target Build System
-TBD: Mention whether you plan to use buildroot or Yocto.
+Build System Chosen: **Buildroot**
+
+I intend to use Buildroot as the target build system for this project. Buildroot is a good fit for this project because the final deliverable is a focused embedded Linux appliance rather than a general purpose Linux distribution. It also aligns well with the workflow used in prior course assignments and allows faster image generation and customization for Raspberry Pi based deployment.
 
 # Hardware Platform
 TBD: Mention hardware platform you plan to use.  Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
