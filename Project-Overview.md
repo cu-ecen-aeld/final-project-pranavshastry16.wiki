@@ -25,37 +25,103 @@ Build System Chosen: **Buildroot**
 I intend to use Buildroot as the target build system for this project. Buildroot is a good fit for this project because the final deliverable is a focused embedded Linux appliance rather than a general purpose Linux distribution. It also aligns well with the workflow used in prior course assignments and allows faster image generation and customization for Raspberry Pi based deployment.
 
 # Hardware Platform
-TBD: Mention hardware platform you plan to use.  Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
+The primary hardware platform selected for this project is a **Raspberry Pi**. The Raspberry Pi is a practical choice for this project because it is widely supported by Buildroot, is suitable for embedded Linux prototyping, and has sufficient networking capability for implementing a captive portal gateway.
 
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
+For the main implementation approach, the Raspberry Pi will act as the embedded Linux gateway while a commercial Wi-Fi router configured in Access Point mode will handle the wireless SSID broadcast and client association. The Raspberry Pi will connect to the router over Ethernet and will be LAN side facing to the AP.
+
+Hardware expected for the project:
+- Raspberry Pi 4 (4GB RAM)
+- microSD card for image deployment
+- commercial Wi-Fi router configured in AP mode
+- Ethernet cables
+- optional USB-to-Ethernet adapter for WAN-side internet connectivity during demo
+
+I intend to source whatever of the above is available in the department. I shall source the remaining on my own which will most likely be the router and the USB to ETH converter.
 
 # Open Source Projects Used
-TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
+The following open source projects are expected to be used in this project beyond the base Buildroot packages used in assignments:
+
+- **dnsmasq**  
+  To provide DHCP server functionality and DNS service for connected clients.
+
+- **iptables / netfilter**  
+  To implement firewalling, NAT, traffic filtering, and redirection required for captive portal behavior.
+
+- **NoDogSplash**  
+  As the primary captive portal framework for handling client pre-authentication access restriction and post-authentication access enablement.
+
+- **lighttpd** or **BusyBox httpd**  
+  To serve the captive portal webpage and related assets.
+
+- **hostapd**  
+  May be used in the extended version of the project if the Raspberry Pi onboard Wi-Fi adapter is later used to host the SSID directly.
+
+- **wpa_supplicant**  
+  May be used if the Raspberry Pi connects as a Wi-Fi client to an upstream network for WAN access during testing or demo.
+
+Above open source projects are subject to change during the course of the development of my project if it is deemed necessary.
 
 # Previously Discussed Content
-TBD: Mention any content covered in previous assignments, lectures, or book sections you plan to use with the project as a basis. For instance, if you plan to use the aesdsocket or aesdchar componets either partially or completely.
+In a general sense, the following previously discussed course content will be used in this project:
+
+- **Buildroot based embedded Linux image generation**  
+  This will be the primary method used to create the Raspberry Pi image for the project.
+
+- **Cross compilation and package integration**  
+  Required to include networking and captive portal related packages in the generated image.
+
+- **Root filesystem overlay**  
+  Will be used to include project-specific configuration files, portal assets, and startup scripts.
+
+- **Startup/init script integration**  
+  Needed to automatically bring up gateway services such as DHCP, DNS, firewall rules, and portal services at boot.
+
+- **Deployment to real hardware**  
+  The project will be implemented and demonstrated on actual Raspberry Pi hardware rather than only in QEMU.
+
+No major previous assignment code is currently planned to be directly reused, but the Buildroot workflow and system integration practices developed through the assignments will be reused.
 
 # New Content
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
+This project will cover several items not directly implemented in previous assignments:
+
+### Items related to course themes but not implemented in assignments
+- Integration of multiple networking services into a single embedded Linux image
+- Real hardware networking configuration and validation
+- Service orchestration for an appliance-style embedded Linux system
+
+### New content beyond previously covered course material
+- Captive portal implementation and traffic redirection
+- DHCP and DNS integration for guest network onboarding
+- Firewall and NAT rule design for unauthenticated vs authenticated clients
+- Client session tracking and authentication state handling
+- Web page based captive portal interaction
+- Real device testing using phones and laptops as wireless clients
 
 # Shared Material
-TBD: Detail any portion of the project leveraged from other coursework or using [components from previous semesters](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki) by yourself or others.
+This project does not reuse projects from any other coursework or previous semester final projects.
+
+However, the project is guided by my general prior personal experimentation with captive portal concepts.
 
 # Source Code Organization
-TBD: Modify the content below:
+This repository will serve as the primary repository for the project.
 
-Buildroot or Yocto Repository will be hosted at [TBD]
+It is expected to contain:
+- Buildroot configuration
+- root filesystem overlay
+- project-specific service configuration files
+- captive portal webpage assets
+- custom scripts
+- project documentation and wiki pages
 
-ApplicationX code will be hosted in in a repository at [TBD]
+Buildroot implementation will be hosted in my final project repository:
+- [final-project-pranavshastry16](https://github.com/cu-ecen-aeld/final-project-pranavshastry16)
 
-We request X additional repositories for application Y and Z.
+Additional repositories are not currently planned for the proposal stage. If the project later requires separation of custom application code or reusable portal assets, that may be revisited.
 
 # Group Overview
-TBD: Fill in this section for group projects, delete it for individual projects
+This is an individual project.
 
-## Team project members:
-
-TBD: list members.  List high level role in the project for each member
+I, Pranav Shastry am the sole contributor responsible for system architecture, Buildroot integration, networking stack configuration, captive portal integration, testing, and documentation.
 
 # Schedule Page
-TBD: Include link to shared schedule wiki page below.
+[Project Schedule](https://github.com/cu-ecen-aeld/final-project-pranavshastry16/wiki/Schedule)
