@@ -1,6 +1,11 @@
-TBD: Fill in all sections below, Writing "N/A" if a section is not applicable to your project.
-
 # Overview
+
+Title : Embedded Linux Based WiFi Captive Portal Gateway
+
+My final project revolves around the implementation of a "captive portal" on an embedded platform. A captive portal is a web based authentication page where users can authenticate for some service they need.
+
+## Heading testing
+
 TBD: Add your project overview, including goals and motivation.
 Include at least one block diagram showing all hardware components and interactions.
 
