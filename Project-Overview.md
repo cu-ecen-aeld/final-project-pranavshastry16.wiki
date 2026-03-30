@@ -124,4 +124,4 @@ This is an individual project.
 I, Pranav Shastry am the sole contributor responsible for system architecture, Buildroot integration, networking stack configuration, captive portal integration, testing, and documentation.
 
 # Schedule Page
-[Project Schedule](https://github.com/cu-ecen-aeld/final-project-pranavshastry16/wiki/Schedule)
+[Project Schedule](https://github.com/users/pranavshastry16/projects/1/views/1)
