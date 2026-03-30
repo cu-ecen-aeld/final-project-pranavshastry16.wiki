@@ -12,10 +12,7 @@ The goal of my project for this course would be to implement the gateway functio
 ## The Bigger Picture
 The implementation of this project can be looked at in two ways. The first way is an entire standalone setup where we just have a raspberry pi which does everything i.e. has the gateway functionality implemented and uses the wifi chipset for implementing the wifi network. The second way to look at this project is where the raspberry pi behaves just as a gateway and the wireless handling is offloaded to an access point. I am going ahead with the second approach initially. This would allow me to implement the DHCP server, DNS routing, and client handling functionality on the rasberry pi which essentially behaves as a gateway. I would interface this raspberry pi with a commercial router in a slightly peculiar setup. I shall disable the DHCP server on the router which would make it behave in AP mode essentially behaving like a wireless switch. The raspberry pi will provide the DHCP service on the network and all of the gateway functionality.
 
-![Approaches Block Diagram](Images/AESD_FP_Image1.png)
-
-TBD: Add your project overview, including goals and motivation.
-Include at least one block diagram showing all hardware components and interactions.
+<img width="1341" height="894" alt="AESD_FP_Image1" src="https://github.com/user-attachments/assets/c77c963b-9e81-454c-b0b9-56a0768119a3" />
 
 
 # Target Build System
