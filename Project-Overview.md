@@ -123,5 +123,12 @@ This is an individual project.
 
 I, Pranav Shastry am the sole contributor responsible for system architecture, Buildroot integration, networking stack configuration, captive portal integration, testing, and documentation.
 
+# Extra Credit Scope
+This project has several features which can be put into the extra credit section. However, certain features are such that they have a very thin line in being categorized between extra credit or future scope. Therefore, the following are the identified extra credit opportunities which are listed in order of increasing difficulty. Entries in the last could even overlap with future scope opportunities.
+- Implement an admin portal for monitoring client parameters like connected users, MAC IDs, session times, force disconnect, blacklist device, whitelist device
+- Use onboard WiFi adapter for WAN side traffic routing
+- Use onboard WiFi adapter for LAN side traffic routing and therefore successfully implement approach 1
+- After implementing approach 1, successfully handle multiple devices connecting to the network
+
 # Schedule Page
 [Project Schedule](https://github.com/users/pranavshastry16/projects/1/views/1)
