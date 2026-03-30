@@ -1,5 +1,5 @@
-# Embedded Linux Based WiFi Captive Portal Gateway
-Wiki Home Page
+## Wiki Home Page
+### Embedded Linux Based WiFi Captive Portal Gateway
 
 [Project Overview](https://github.com/cu-ecen-aeld/final-project-pranavshastry16/wiki/Project-Overview)
 
