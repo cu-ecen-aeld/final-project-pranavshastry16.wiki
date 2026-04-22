@@ -1,6 +1,6 @@
 # Overview
 
-This page provide's an overview of <studentname's> contribution to the AESD Final Project <Projectname>
+This page provide's an overview of Pranav Shastry's contribution to the AESD Final Project Embedded Linux based Wi-Fi Captive Portal Gateway
 
 # Video Outline
 See <TODO: insert link to video>
