@@ -3,7 +3,8 @@
 This page provide's an overview of Pranav Shastry's contribution to the AESD Final Project Embedded Linux based Wi-Fi Captive Portal Gateway
 
 # Video Outline
-See <TODO: insert link to video>
+Drive Link:
+__Note: Video is in 1080p 60fps. Please download for the best viewing experience.__
 
 The video demonstrates:
 * Booting the Raspberry Pi based gateway and bringing up the guest Wi-Fi network
@@ -16,6 +17,7 @@ The video demonstrates:
 * User account management, including creation, modification, disabling, and deletion
 * Permanent allow and permanent block handling using MAC address based control
 * Wireless configuration and portal customization through the admin interface
+* GitHub repository overview a note from Pranav Shastry on how this can be used
 
 ## Challenges
 My most difficult challenges when implementing this project were:
