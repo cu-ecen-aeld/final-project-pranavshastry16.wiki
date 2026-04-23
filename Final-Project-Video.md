@@ -3,7 +3,7 @@
 This page provides an overview of Pranav Shastry's contribution to the AESD Final Project Embedded Linux based Wi-Fi Captive Portal Gateway
 
 # Video Outline
-Drive Link:
+Drive Link: https://drive.google.com/file/d/1KbEnH9M319t7DJrfrMjbSj4TdqALYMBG/view?usp=sharing
 _Note: Video is in 1080p 60fps. Please download for the best viewing experience._
 
 The video demonstrates:
