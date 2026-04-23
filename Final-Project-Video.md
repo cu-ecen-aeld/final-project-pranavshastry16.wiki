@@ -5,7 +5,8 @@ This page provides an overview of Pranav Shastry's contribution to the AESD Fina
 # Video Outline
 Drive Link: https://drive.google.com/file/d/1KbEnH9M319t7DJrfrMjbSj4TdqALYMBG/view?usp=sharing
 
-_Note: Video is in 1080p 60fps. Please download for the best viewing experience._
+_Note: Video is in 1080p 60fps (1.05GB). Please download for the best viewing experience._
+
 
 The video demonstrates:
 * Booting the Raspberry Pi based gateway and bringing up the guest Wi-Fi network
