@@ -4,7 +4,6 @@ This page provide's an overview of Pranav Shastry's contribution to the AESD Fin
 
 # Video Outline
 Drive Link:
-
 _Note: Video is in 1080p 60fps. Please download for the best viewing experience._
 
 The video demonstrates:
