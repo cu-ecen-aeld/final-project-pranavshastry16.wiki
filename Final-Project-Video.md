@@ -34,3 +34,6 @@ The most important topics I learned from this project were:
 * How per-device access control can be implemented using IP and MAC based rule management
 * How captive portal detection differs across operating systems and why redirection behavior is harder than standard web development
 * How to design a management interface that connects backend state, firewall policy, and user-facing controls into one integrated embedded system
+
+## Author Note
+In my current build for the demo, the project was set up in such a way that the rpi gets upstream internet access on eth0 and there is no DHCP server on the eth0 interface. I had connected it with my windows machine and forwarded the Wi-Fi received by my windows machine onto the ethernet adapter thereby not having a DHCP server. For this reason, in the initialization script, the rpi is assigned a static IP is 192.168.1.2 and the computer is assigned 192.168.1.1 manually on windows. If you are connecting this to the LAN port of a modem/router, then please remove this static IP setting and tweak the script to dynamically obtain an IP address from a DHCP server on the network naturally. In this demo, the captive portal page is also forwarded on the eth0 interface at 192.168.1.2 for ease of controlling via the computer for demo purposes. Please tweak this NAT rule as well as per your requirement. Cheers, Pranav Shastry.
