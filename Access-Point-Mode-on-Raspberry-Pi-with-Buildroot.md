@@ -11,4 +11,108 @@ Without `hostapd`, the Pi would only have a Wi-Fi interface, but it would not be
 The project required the Pi to:
 - create a Wi-Fi SSID
 - accept client associations
+
+### hostapd-related Buildroot settings
+The relevant package selections included:
+- `BR2_PACKAGE_HOSTAPD=y`
+- `BR2_PACKAGE_HOSTAPD_DRIVER_HOSTAP=y`
+- `BR2_PACKAGE_HOSTAPD_DRIVER_NL80211=y`
+- `BR2_PACKAGE_HOSTAPD_ACS=y`
+
+The most important one for this project was the **nl80211 driver support**, because modern Linux wireless access point operation uses the kernel wireless stack through `nl80211`.
+
+### hostapd role in runtime
+At runtime, `hostapd` is started by the custom init script and uses the project’s `hostapd.conf` file to:
+- bind to `wlan0`
+- advertise the configured SSID
+- apply the configured security mode
+- bring up the guest network
+
+This is one of the core pieces that makes the full gateway architecture possible.
+
+
+## Raspberry Pi Wi-Fi Firmware
+
+The onboard Raspberry Pi 4 Wi-Fi uses a Broadcom chipset and requires the correct firmware and kernel driver support.
+
+### Why firmware was important
+Even with the kernel and `hostapd` present, the Wi-Fi AP would not work unless the Broadcom firmware blob for the SDIO Wi-Fi device was also included in the image.
+
+That firmware is loaded by the kernel driver and is essential for the wireless device to initialize properly.
+
+### Firmware-related Buildroot settings
+The important package selections were:
+- `BR2_PACKAGE_BRCMFMAC_SDIO_FIRMWARE_RPI=y`
+- `BR2_PACKAGE_BRCMFMAC_SDIO_FIRMWARE_RPI_WIFI=y`
+- `BR2_PACKAGE_RPI_FIRMWARE=y`
+- `BR2_PACKAGE_RPI_FIRMWARE_VARIANT_PI4=y`
+
+### Why this mattered in the project
+One of the most important early challenges in the project was getting the onboard Broadcom Wi-Fi to work reliably with `hostapd`.
+
+The success of the access point, captive portal, and guest device flow all depended on:
+1. the correct Raspberry Pi firmware package
+2. the Broadcom Wi-Fi firmware package
+3. the `brcmfmac` kernel driver
+4. the `hostapd` package with proper wireless driver support
+
+Once these were all aligned, the Pi was able to act as the guest Wi-Fi gateway.
+
+
+## Kernel and Driver Relationship
+
+The Linux kernel was built for Raspberry Pi 4 using the BCM2711 defconfig.
+
+Important configuration points included:
+- Raspberry Pi 4 kernel target
+- device tree support for BCM2711
+- support for the onboard wireless hardware
+- integration with Raspberry Pi firmware
+
+At runtime, the Wi-Fi side depends on the `brcmfmac` driver. In the project, the startup process explicitly loads that driver before bringing up the AP stack.
+
+So the chain is:
+
+- Buildroot includes kernel + firmware
+- kernel provides `brcmfmac`
+- firmware enables the Broadcom Wi-Fi device
+- `hostapd` configures that device as an AP
+
+## Other Networking Packages Selected in Buildroot
+
+While `hostapd` and firmware were essential for Wi-Fi bring-up, several other Buildroot package selections were required to complete the gateway.
+
+### dnsmasq
+Used for:
+- DHCP leases
+- DNS service to guest clients
+- probe-domain handling for captive portal behavior
+
+### iptables
+Used for:
+- NAT
+- client authorization and deauthorization
+- captive portal redirection logic
+- allow/block enforcement
+
+### iproute2
+Used for:
+- interface configuration
+- static IP routing
+- route management
+
+### iw
+Used for:
+- inspecting connected Wi-Fi stations
+- online/offline device detection
+
+### lighttpd
+Used for:
+- captive portal web server
+- admin portal web server
+- CGI execution
+
+### dropbear
+Used for:
+- lightweight SSH access to the target for debugging and testing
 # Page is a Work In Progress
