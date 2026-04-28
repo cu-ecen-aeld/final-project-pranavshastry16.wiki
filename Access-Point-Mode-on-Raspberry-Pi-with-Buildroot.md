@@ -3,4 +3,4 @@ This is a wiki page which describes, documents and also provides some learnings 
 # Motivation
 While I was working on my course final project which was a Captive Wi-Fi Gateway, I decided to use the onboard Wi-Fi interface to host the SSID of my network. A DHCP
 
-# Work In Progress.
+# Page is a Work In Progress
