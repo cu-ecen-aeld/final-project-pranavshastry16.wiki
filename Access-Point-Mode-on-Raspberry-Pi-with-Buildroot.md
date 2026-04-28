@@ -58,6 +58,10 @@ The success of the access point, captive portal, and guest device flow all depen
 
 Once these were all aligned, the Pi was able to act as the guest Wi-Fi gateway.
 
+# Getting wlan0 to show up
+After making the buildroot image with all the packages I have mentioned above, when I tested to see if wlan0 interface is connected, linux could not find it. It is very important to do modprobe on the terminal (if having an init script, have this as one of the first commands before starting hostapd so that the wlan0 interface is detected by the system).
+Command
+modprobe brcmfmac
 
 ## Kernel and Driver Relationship
 
