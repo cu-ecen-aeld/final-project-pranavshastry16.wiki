@@ -63,6 +63,21 @@ After making the buildroot image with all the packages I have mentioned above, w
 ### Command
 modprobe brcmfmac
 
+## Example Usage
+Here are some scripts that I have made which can be used in your image to test and understand the wlan0 interface quickly.
+
+This is the custom init script which you can reference in your buildroot image. The script loads and realizes the wlan0 interface.
+Script: https://github.com/cu-ecen-aeld/final-project-pranavshastry16/blob/main/S99wlan_setup.sh
+
+This behavior is implemented in the custom init script:
+`board/raspberrypi4/overlays/rootfs_overlay_build05/etc/init.d/S99captiveportal`
+
+The access point configuration is provided by:
+`board/raspberrypi4/overlays/rootfs_overlay_build05/etc/hostapd.conf`
+
+To modify the wlan SSID settings, you will need to play around with the hostapd.conf file where you will see fields such as SSID=.... etc.
+
+
 ## Kernel and Driver Relationship
 
 The Linux kernel was built for Raspberry Pi 4 using the BCM2711 defconfig.
