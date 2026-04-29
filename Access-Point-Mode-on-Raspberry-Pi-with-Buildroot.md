@@ -70,7 +70,7 @@ This is the custom init script which you can reference in your buildroot image. 
 Script: https://github.com/cu-ecen-aeld/final-project-pranavshastry16/blob/main/S99wlan_setup.sh
 
 This behavior is implemented in the custom init script:
-`board/raspberrypi4/overlays/rootfs_overlay_build05/etc/init.d/S99captiveportal`
+`board/raspberrypi4/overlays/rootfs_overlay_build05/etc/init.d/S99wlan_setup.sh`
 
 The access point configuration is provided by:
 `board/raspberrypi4/overlays/rootfs_overlay_build05/etc/hostapd.conf`
